@@ -4,10 +4,13 @@ import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
 import { getProducts } from "../api/getProducts";
 
-export default function ProductSection() {
-  const [products, setProducts] = useState<any[]>([]);
+export default function ProductSection({
+  initialProducts,
+  initialTotalPages,
+}: any) {
+  const [products, setProducts] = useState(initialProducts);
+  const [totalPages, setTotalPages] = useState(initialTotalPages);
   const [page, setPage] = useState(1);
-  const [totalPages, setTotalPages] = useState(1);
   const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(false);
 
@@ -43,7 +46,7 @@ export default function ProductSection() {
 
   const handleFilterChange = (f: string) => {
     setFilter(f);
-    setPage(1); 
+    setPage(1);
   };
 
   const filtered = products.filter((p: any) => {

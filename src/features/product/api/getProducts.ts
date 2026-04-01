@@ -5,7 +5,7 @@ export const getProducts = async (page = 1) => {
     `https://api-dev.ziyadbooks.com/api/v1/ecommerce/auth/products/all/category?page=${page}`,
     {
       headers: {
-        Authorization: `Bearer ${process.env.NEXT_PUBLIC_API_TOKEN}`,
+        Authorization: `Bearer ${process.env.ZIYAD_API_TOKEN}`,
       },
       cache: "no-store",
     },

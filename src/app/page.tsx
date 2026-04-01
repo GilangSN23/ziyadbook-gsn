@@ -8,14 +8,16 @@ import FloatingCTA from "@/src/components/FloatingCTA";
 import { getProducts } from "@/src/features/product/api/getProducts";
 
 export default async function HomePage() {
-  const { products } = await getProducts(1); 
+  const { products, totalPages } = await getProducts(1); 
 
   return (
     <>
       <Navbar />
       <Hero />
       <PromoSection products={products} />
-      <ProductSection />
+      <ProductSection 
+      initialProducts={products} 
+      initialTotalPages={totalPages} />
       <TrustSection />
       <Footer />
       <FloatingCTA />

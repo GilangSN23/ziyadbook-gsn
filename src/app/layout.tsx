@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Ziyad Books",
     description: "Buku Islami terbaik untuk keluarga Muslim Indonesia",
-    url: "https://ziyadbook-gsn.vercel.app",
+    url: "https://ziyadbook-gsn.vercel.app/",
     siteName: "Ziyad Books",
     locale: "id_ID",
     type: "website",
