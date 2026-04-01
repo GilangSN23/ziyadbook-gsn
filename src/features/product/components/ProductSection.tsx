@@ -2,26 +2,27 @@
 
 import { useEffect, useState } from "react";
 import ProductCard from "./ProductCard";
-import { getProducts } from "../api/getProducts";
 
 export default function ProductSection({
   initialProducts,
   initialTotalPages,
 }: any) {
-  const [products, setProducts] = useState(initialProducts);
-  const [totalPages, setTotalPages] = useState(initialTotalPages);
+  const [products, setProducts] = useState(initialProducts || []);
+  const [totalPages, setTotalPages] = useState(initialTotalPages || 1);
   const [page, setPage] = useState(1);
   const [filter, setFilter] = useState("all");
   const [loading, setLoading] = useState(false);
+  const [isFirstLoad, setIsFirstLoad] = useState(true);
 
   const fetchData = async (pageNumber: number) => {
     try {
       setLoading(true);
 
-      const { products, totalPages } = await getProducts(pageNumber);
+      const res = await fetch(`/api/products?page=${pageNumber}`);
+      const data = await res.json();
 
-      setProducts(products);
-      setTotalPages(totalPages);
+      setProducts(data.products);
+      setTotalPages(data.totalPages);
     } catch (err) {
       console.error(err);
     } finally {
@@ -49,7 +50,7 @@ export default function ProductSection({
     setPage(1);
   };
 
-  const filtered = products.filter((p: any) => {
+  const filtered = (products || []).filter((p: any) => {
     if (filter === "discount") return p.isDiscount;
     if (filter === "preorder") return p.isPreorder;
     if (filter === "stock") return p.stock > 0;
@@ -114,7 +115,7 @@ export default function ProductSection({
           </div>
         )}
 
-        {hasData && totalPages > 1 && (
+        {totalPages > 1 && (
           <div className="flex justify-center items-center gap-2 mt-12 flex-wrap">
             <button
               onClick={() => handlePageChange(page - 1)}

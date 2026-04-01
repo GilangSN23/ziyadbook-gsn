@@ -15,9 +15,7 @@ export default async function HomePage() {
       <Navbar />
       <Hero />
       <PromoSection products={products} />
-      <ProductSection 
-      initialProducts={products} 
-      initialTotalPages={totalPages} />
+      <ProductSection initialProducts={products} totalPages={totalPages} />
       <TrustSection />
       <Footer />
       <FloatingCTA />
